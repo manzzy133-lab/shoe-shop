@@ -56,3 +56,14 @@ PostgreSQL хранит данные в именованном томе `db_data
 
 При проверке сохранности команда `docker compose up -d --force-recreate --wait db` пересоздала контейнер. Контрольная запись `id=13` осталась доступна. Подключение проверяется командой `docker compose run --rm db-check`.
 
+## Сборка для Windows
+
+Для сборки используются Python 3.10 и PyInstaller 6.22.3. Выполните в корне репозитория:
+
+```powershell
+py -3.10 -m venv .venv310
+.\.venv310\Scripts\python.exe -m pip install -r requirements.txt PyInstaller==6.22.3
+.\.venv310\Scripts\python.exe -m PyInstaller .\ShoeShop.spec
+```
+
+Результат сборки onedir находится в `dist\ShoeShop`. Для переноса используйте всю папку. Настройки PostgreSQL задаются в `config.ini` рядом с `ShoeShop.exe`. Состав комплекта и порядок установки описаны в [INSTALL.md](INSTALL.md).

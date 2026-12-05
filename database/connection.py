@@ -5,7 +5,11 @@ from pathlib import Path
 import psycopg2
 from psycopg2.extras import RealDictCursor
 
-PROJECT_DIR = Path(__file__).resolve().parent.parent
+PROJECT_DIR = (
+    Path(sys.executable).resolve().parent
+    if getattr(sys, "frozen", False)
+    else Path(__file__).resolve().parent.parent
+)
 sys.path.append(str(PROJECT_DIR))
 
 

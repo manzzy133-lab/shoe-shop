@@ -6,7 +6,7 @@ from forms.products_view import Ui_ProductsView
 from forms.product_card import Ui_ProductCard
 from forms.product_edit import Ui_ProductEditWindow
 from src.models import DatabaseManager
-from src.utils import COLORS, format_price, PLACEHOLDER_PATH, PRODUCT_IMAGES_DIR, show_message
+from src.utils import BASE_DIR, COLORS, format_price, PLACEHOLDER_PATH, PRODUCT_IMAGES_DIR, show_message
 from database.connection import get_connection
 from PIL import Image
 
@@ -46,7 +46,9 @@ class ProductCardWidget(QWidget):
     def load_image(self):
         """Загрузка изображения товара"""
         photo_path = self.product_data.get('photo_path')
-        if photo_path and os.path.exists(photo_path):
+        if photo_path:
+            photo_path = os.path.join(BASE_DIR, photo_path)
+        if photo_path and os.path.isfile(photo_path):
             pixmap = QPixmap(photo_path)
         else:
             pixmap = QPixmap(PLACEHOLDER_PATH)
@@ -268,8 +270,11 @@ class ProductEditWindow(QWidget):
             self.ui.comboBox_manufacturer.setCurrentIndex(manufacturer_index)
 
         self.current_photo_path = product.get('photo_path')
-        if self.current_photo_path and os.path.exists(self.current_photo_path):
-            pixmap = QPixmap(self.current_photo_path)
+        preview_path = self.current_photo_path
+        if preview_path:
+            preview_path = os.path.join(BASE_DIR, preview_path)
+        if preview_path and os.path.isfile(preview_path):
+            pixmap = QPixmap(preview_path)
             if not pixmap.isNull():
                 pixmap = pixmap.scaled(300, 200, Qt.KeepAspectRatio, Qt.SmoothTransformation)
                 self.ui.label_photo.setPixmap(pixmap)
