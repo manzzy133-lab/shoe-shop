@@ -1,6 +1,10 @@
 services:
   db:
+    networks:
+      - shoe-backend
     image: postgres:14
+    volumes:
+      - db_data:/var/lib/postgresql/data
     environment:
       POSTGRES_DB: ${POSTGRES_DB}
       POSTGRES_USER: ${POSTGRES_USER}
@@ -14,6 +18,8 @@ services:
       retries: 12
 
   db-check:
+    networks:
+      - shoe-backend
     build: ./docker/db-check
     image: shoe-shop-db-check:1.0
     environment:
@@ -25,3 +31,10 @@ services:
     depends_on:
       db:
         condition: service_healthy
+
+volumes:
+  db_data:
+
+networks:
+  shoe-backend:
+    driver: bridge
