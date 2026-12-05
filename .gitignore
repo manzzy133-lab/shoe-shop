@@ -9,3 +9,5 @@ build/
 dist/
 backups/
 /resources/*.xlsx
+
+/.venv311/

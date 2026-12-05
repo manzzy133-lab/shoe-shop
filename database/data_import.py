@@ -5,6 +5,9 @@ import re
 from connection import get_connection
 import warnings
 import os
+from pathlib import Path
+
+RESOURCES_DIR = Path(__file__).resolve().parent.parent / 'resources'
 
 
 def safe_int(value, default=None):
@@ -42,7 +45,7 @@ def safe_date(date_str, date_format='%Y-%m-%d %H:%M:%S'):
 
 def import_users():
     print("Импорт пользователей...")
-    df = pd.read_excel('C:\obuv_store_demo\\resources\\user_import.xlsx')
+    df = pd.read_excel(RESOURCES_DIR / 'user_import.xlsx')
 
     conn = get_connection()
     cur = conn.cursor()
@@ -100,7 +103,7 @@ def import_pickup_points():
     print(f"Чтение файла: resources/Пункты выдачи_import.xlsx")
 
     try:
-        df = pd.read_excel('C:\obuv_store_demo\\resources\Пункты выдачи_import.xlsx', header=None)
+        df = pd.read_excel(RESOURCES_DIR / 'Пункты выдачи_import.xlsx', header=None)
         print(f"Считано строк: {len(df)}")
 
         print("Первые 5 адресов:")
@@ -171,7 +174,7 @@ def get_or_create_id(cur, table, name_column, name):
 
 def import_catalog_data():
     print("Импорт справочных данных...")
-    df = pd.read_excel('C:\obuv_store_demo\\resources\Tovar.xlsx')
+    df = pd.read_excel(RESOURCES_DIR / 'Tovar.xlsx')
 
     conn = get_connection()
     cur = conn.cursor()
@@ -197,7 +200,7 @@ def import_catalog_data():
 
 def import_products():
     print("Импорт товаров...")
-    df = pd.read_excel('C:\obuv_store_demo\\resources\Tovar.xlsx')
+    df = pd.read_excel(RESOURCES_DIR / 'Tovar.xlsx')
 
     conn = get_connection()
     cur = conn.cursor()
@@ -310,14 +313,14 @@ def parse_order_items(items_str):
 
 def import_orders():
     print("Импорт заказов...")
-    df = pd.read_excel('C:\obuv_store_demo\\resources\Заказ_import.xlsx')
+    df = pd.read_excel(RESOURCES_DIR / 'Заказ_import.xlsx')
 
     conn = get_connection()
     cur = conn.cursor()
     cur.execute("SELECT id, address FROM pickup_points")
     pickup_points_db = cur.fetchall()
     try:
-        df_points = pd.read_excel('C:\obuv_store_demo\\resources\Пункты выдачи_import.xlsx', header=None)
+        df_points = pd.read_excel(RESOURCES_DIR / 'Пункты выдачи_import.xlsx', header=None)
         address_to_id = {}
 
         for point_id, address in pickup_points_db:
@@ -471,10 +474,10 @@ def main():
 
     try:
         required_files = [
-            'C:\obuv_store_demo\\resources\\user_import.xlsx',
-            'C:\obuv_store_demo\\resources\Пункты выдачи_import.xlsx',
-            'C:\obuv_store_demo\\resources\Tovar.xlsx',
-            'C:\obuv_store_demo\\resources\Заказ_import.xlsx'
+            RESOURCES_DIR / 'user_import.xlsx',
+            RESOURCES_DIR / 'Пункты выдачи_import.xlsx',
+            RESOURCES_DIR / 'Tovar.xlsx',
+            RESOURCES_DIR / 'Заказ_import.xlsx'
         ]
 
         for file in required_files:
