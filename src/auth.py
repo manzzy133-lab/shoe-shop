@@ -26,7 +26,7 @@ class LoginWindow(QWidget, Ui_LoginWindow):
         password = self.lineEdit_password.text().strip()
 
         if not login or not password:
-            show_message(self, "Ошибка", "Заполните все поля", QMessageBox.Critical)
+            show_message(self, "Ошибка", "введите логин и пароль, затем повторите вход", QMessageBox.Critical)
             return
 
         user = DatabaseManager.authenticate(login, password)
