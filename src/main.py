@@ -24,7 +24,7 @@ class MainWindow(QWidget, Ui_MainWindow):
         self.show_login()
 
     def setup_ui(self):
-        self.setWindowTitle("ООО «Обувь» - Магазин обуви")
+        self.setWindowTitle("ООО «Обувь» - Каталог обуви")
 
         if os.path.exists(ICON_PATH):
             self.setWindowIcon(QIcon(ICON_PATH))
